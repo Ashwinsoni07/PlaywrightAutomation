@@ -6,45 +6,63 @@ import { PageObjectManager } from '../tests/pageObjects/PageObjectManager';
 
 const testData = JSON.parse(JSON.stringify(require("../tests/utils/placeOrderTestData.json")));
 
+// test.beforeAll(async function () {
+//     await page.route('https://rahulshettyacademy.com/client/', async route => {
+//         await route.fulfill({
+//             status: 200,
+//             contentType: 'text/html',
+//             body: `
+//         <html>
+//           <body>
+//             <h1>Practice Automation Page</h1>
+//             <input type="text" id="username" placeholder="Enter username">
+//             <button id="submit-btn">Submit</button>
+//           </body>
+//         </html>
+//       `
+//         })
+//     })
+// });
+
+for (const data of testData) {
+    test(`E2E Scenario Test - ${data.countryText}`, async function ({ page }) {
+
+        const pageObjectManager = new PageObjectManager(page);
+
+        const loginPage = pageObjectManager.getLoginPage();
+        const dashboardPage = pageObjectManager.getDashboardPage();
+        const checkoutPage = pageObjectManager.getCheckoutPage();
+        const cartPage = pageObjectManager.getCartPage();
+        const myOrdersPage = pageObjectManager.getMyOrdersPage();
+        const orderDetailsPage = pageObjectManager.getOrderDetailsPage();
+        const thankyouPage = pageObjectManager.getThankyouPage();
 
 
-test("E2E Scenario Test", async function ({ page }) {
+        await loginPage.goTo();
+        await loginPage.validLogin(data.username, data.password);
 
-    const pageObjectManager = new PageObjectManager(page);
+        await dashboardPage.addProductToCart(data.productName);
+        await dashboardPage.navigateToCart();
 
-    const loginPage = pageObjectManager.getLoginPage();
-    const dashboardPage = pageObjectManager.getDashboardPage();
-    const checkoutPage = pageObjectManager.getCheckoutPage();
-    const cartPage = pageObjectManager.getCartPage();
-    const myOrdersPage = pageObjectManager.getMyOrdersPage();
-    const orderDetailsPage = pageObjectManager.getOrderDetailsPage();
-    const thankyouPage = pageObjectManager.getThankyouPage();
+        const flag = await cartPage.verifyProductVisible();
+        await expect(flag).toBeTruthy();
+        await cartPage.goToCheckoutPage();
 
+        await checkoutPage.selectCountry(data.countryText, data.expectedCountry);
+        await expect(checkoutPage.checkoutEmail).toHaveText(data.username);
+        await checkoutPage.placeOrder();
 
-    await loginPage.goTo();
-    await loginPage.validLogin(testData.username, testData.password);
+        await expect(thankyouPage.getThankyouLocator()).toHaveText(data.thankyouText);
+        const orderId = await thankyouPage.getOrderId();
 
-    await dashboardPage.addProductToCart(testData.productName);
-    await dashboardPage.navigateToCart();
+        await thankyouPage.goToMyOrdersPage();
 
-    const flag = await cartPage.verifyProductVisible();
-    await expect(flag).toBeTruthy();
-    await cartPage.goToCheckoutPage();
+        await myOrdersPage.goToMyOrder(orderId);
 
-    await checkoutPage.selectCountry(testData.countryText, testData.expectedCountry);
-    await expect(checkoutPage.checkoutEmail).toHaveText(testData.username);
-    await checkoutPage.placeOrder();
-
-    await expect(thankyouPage.getThankyouLocator()).toHaveText(testData.thankyouText);
-    const orderId = await thankyouPage.getOrderId();
-
-    await thankyouPage.goToMyOrdersPage();
-    
-    await myOrdersPage.goToMyOrder(orderId);
-
-    const orderDetailId = await orderDetailsPage.getOrderDetailId();
-    await expect(orderId.includes(orderDetailId)).toBeTruthy();
+        const orderDetailId = await orderDetailsPage.getOrderDetailId();
+        await expect(orderId.includes(orderDetailId)).toBeTruthy();
 
 
 
-});
+    });
+}
