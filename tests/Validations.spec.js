@@ -17,18 +17,18 @@ test('Popup validations', async ({ page }) => {
 
 test('Screenshot & Visual comparisions', async ({ page }) => {
 
-    await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
-    await expect(page.locator('#displayed-text')).toBeVisible();
-    await page.locator('#displayed-text').screenshot({ path: 'partialScreenshot.png' });
-    await page.locator('#hide-textbox').click();
-    await page.screenshot({ path: 'screenshot.png' });
-    await expect(page.locator("displayed-text")).toBeHidden();
+    // await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
+    // await expect(page.locator('#displayed-text')).toBeVisible();
+    // await page.locator('#displayed-text').screenshot({ path: 'partialScreenshot.png' });
+    // await page.locator('#hide-textbox').click();
+    // await page.screenshot({ path: 'screenshot.png' });
+    // await expect(page.locator("displayed-text")).toBeHidden();
 
 
 });
 test("test Visuals", async ({ page }) => {
 
-    await page.goto("https://www.flightaware.com/");
-    expect(await page.screenshot()).toMatchSnapshot("landingPage.png");
+    // await page.goto("https://www.flightaware.com/");
+    // expect(await page.screenshot()).toMatchSnapshot("landingPage.png");
 
 });

@@ -1,8 +1,18 @@
-{
-    "username": "anontest123@gmail.com",
-    "password": "Test1234",
-    "productName": "ZARA COAT 3",
-    "countryText": "ind",
-    "expectedCountry": " India",
-    "thankyouText": " Thankyou for the order. "
-}
+[
+    {
+        "username": "anontest123@gmail.com",
+        "password": "Test1234",
+        "productName": "ZARA COAT 3",
+        "countryText": "ind",
+        "expectedCountry": " India",
+        "thankyouText": " Thankyou for the order. "
+    },
+    {
+        "username": "anontest123@gmail.com",
+        "password": "Test1234",
+        "productName": "ZARA COAT 3",
+        "countryText": "cub",
+        "expectedCountry": " Cuba",
+        "thankyouText": " Thankyou for the order. "
+    }
+]
