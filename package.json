@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "regression": "npx playwright test tests",
+    "APITest": "npx playwright test tests/APIInterceptNetwork"
+
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
